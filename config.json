@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Astra.brun",
+    "Astra.twoResidue",
+    "Astra.sharper",
+    "Astra.almostPrimeTwins",
+    "Astra.kResidue",
+    "Astra.fundamentalLemma"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

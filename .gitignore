@@ -1,0 +1,8 @@
+.lake/
+lean.zip
+lean-*-windows/
+*.log
+*.olean
+*.ilean
+*.ltar
+!verification/*.log

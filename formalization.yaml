@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Astra sieve"
+  authors: ["OpenAI Codex"]
+  description: "The two-residue and k-residue sieves, Brun's upper bound and seven-almost-prime twins."
+  license: "Unspecified for the new development. The included PNT+ files retain Apache-2.0."
+sources:
+  - title: "A model proof of Brun's upper bound on the count of twin primes"
+    authors: ["Paul Pollack"]
+    type: article
+    id: paper/astra-sieve.pdf
+    location: "Theorems 1, 2, 3 and 5, Corollaries 4 and 6"
+    relationship: formalizes
+  - title: "Twin Prime Sieve Proof"
+    type: conversation
+    relationship: background
+  - title: "PrimeNumberTheoremAnd"
+    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/471f10c8164d59ed782680c5cd5d884e632e43c9"
+    type: "Lean development"
+    location: "PrimeNumberTheoremAnd/IEANTN/Mertens.lean and PrimeNumberTheoremAnd/EulerMaclaurin.lean"
+    relationship: "adapts"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N36"]
+status:
+  scope: "All six numbered results in the active manuscript text."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Astra.brun
+      file: Astra/Sieve.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: config.json
+    - declaration: Astra.twoResidue
+      file: Astra/Sieve.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: config.json
+    - declaration: Astra.sharper
+      file: Astra/Analytic.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: config.json
+    - declaration: Astra.almostPrimeTwins
+      file: Astra/Seven.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: config.json
+    - declaration: Astra.kResidue
+      file: Astra/Applications.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: config.json
+    - declaration: Astra.fundamentalLemma
+      file: Astra/FundBounds.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: config.json
+automation:
+  methods:
+    - method: agent
+      framework: Codex
+      tool_setup: "Lean 4.36.0 and Mathlib v4.36.0"
+      prompting_notes: "Formalize all six results following Pollack's arguments. Keep the challenge readable."
+fidelity:
+  divergences: >-
+    A cutoff z at least 2 represents the first j primes. Induction passes over
+    composite cutoffs without changing the sieve. The Euler product and Chinese
+    remainder counts are proved by finite recursions. Positive margins below
+    the limiting inequalities are chosen explicitly or by continuity.
+    Theorem 5 has a companion declaration kResidue_explicit for the stated
+    exponent 1/(4k) when k is at least 2. The commented-out general sieve is excluded.
+review:
+  status: "self-assessed"
