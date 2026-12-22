@@ -17,8 +17,10 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \title[A model proof of Brun's upper bound]{A model proof of Brun's upper bound \\on the count of twin primes}
+\theoremstyle{remark}
+\newtheorem*{rmk}{Remark}
 \author{Paul Pollack}
-\address{Department of Mathematics, University of Georgia, Athens GA 30602}
+\address{Department of Mathematics, University of Georgia, Athens, GA 30602}
 \email{pollack@uga.edu}
 \date{}
 \linespread{1.0}
@@ -29,7 +31,7 @@
 \setlength{\abovedisplayshortskip}{7pt plus 2pt}
 \setlength{\belowdisplayshortskip}{7pt plus 2pt minus 2pt}
 
-\begin{abstract} We give a dead-simple proof of Brun's theorem that the number of twin prime pairs $p,p+2$ with $p\le x$ is $O(x/\log^2 x)$. The method, found by Astra 6.3, produces results of the same quality as Brun's classical sieve but without any of the associated complications of detail.
+\begin{abstract} We give a dead-simple proof of Brun's theorem that the number of twin prime pairs $p,p+2$ with $p\le x$ is $O(x/\log^2 x)$. The method, found by ChatGPT Astra 6.3, produces results of the same quality as Brun's classical sieve but without any of the associated complications of detail.
 \end{abstract}
 \maketitle
 
@@ -42,7 +44,7 @@
 \textbf{3.}\enspace Useful as a basis for extensions or generalizations.
 \end{quote}
 
-One of the first triumphs of modern sieve methods was the following theorem of Viggo Brun, announced in 1919~\cite[p.~546, Theorem~5]{brun1919} and proved in detail in his memoir dated 1920~\cite[formula~(37)]{brun}. Here and throughout, \(p\) and \(q\) denote primes.
+One of the first triumphs of modern sieve methods was the following theorem of Viggo Brun, announced in 1919~\cite[p.~546, Theorem~5]{brun1919} and proved in detail in his 1920 memoir~\cite[formula~(37)]{brun}. Here and throughout, \(p\) and \(q\) denote primes.
 
 \begin{theorem}\label{thm:brun} For all
 $x>1$, the number of $p\le x$ for which $p+2$ is also prime is $O(x/\log^2{x})$.
@@ -54,7 +56,8 @@ Brun's papers, with their rather formidable calculations and curious geometrical
 \begin{quotation} I tried to read, when I was young, some of his [Brun's] presentations, and I couldn't always make any sense of it.\end{quotation}
 Ten years later~\cite[p.~255]{alexanderson}, Selberg confessed that he understood Brun's papers only after inventing his own sieve!
 
-Happily, there are now considerably cleaner routes to Theorem~\ref{thm:brun}. For instance, one can apply Selberg's sieve (see Montgomery and Vaughan~\cite[\S3.4, Theorem~3.10]{montgomery-vaughan}) or the Brun--Hooley sieve (see Hooley~\cite{hooley}, Ford and Halberstam~\cite{ford-halberstam}, and~\cite[Ch.~6, \S5]{pollack}). The purpose of this note is to advertise a delectably simple proof of Theorem~\ref{thm:brun}, found by ChatGPT Astra 6.3. So much for definition 1.
+Happily, there are now considerably cleaner routes to Theorem~\ref{thm:brun}. For instance, one can apply Selberg's sieve (see Montgomery and Vaughan~\cite[\S3.4, Theorem~3.10]{montgomery-vaughan}) or the Brun--Hooley sieve (see Hooley~\cite{hooley}, Ford and Halberstam~\cite{ford-halberstam}, and~\cite[Ch.~6, \S5]{pollack}). The purpose of this note is to advertise a delectably simple proof of Theorem~\ref{thm:brun}, found by ChatGPT Astra 6.3. That takes care of definition 1.
+
 
 Astra's argument is straight from Erd\H{o}s's Book. It takes a page or two, has essentially no prerequisites, and requires very little in the way of notation or bookkeeping. Once the (admittedly ingenious) induction hypothesis is in place, the theorem almost proves itself.
 
@@ -85,7 +88,7 @@ For every positive integer $j$, every choice of $I$, and every selection of resi
 \end{equation}
 \end{theorem}
 
-In applying Theorem~\ref{thm:sieve} to twin primes, we cross out the classes \(0,-2\bmod p_i\) for each \(i\). Then \(W_j=V_j/2\). We stop sieving just before \(V_j\) falls below \(b\), at which point \(xW_j\) is of the desired order of magnitude.
+In the application to twin primes, we shall have \(W_j=V_j/2\). We will deduce from \eqref{basic} that \(S_j\le 2xW_j\) for some \(j\) with \(V_j\asymp 1/\log^2 x\).
 
 \begin{proof}[Proof of Theorem~\ref{thm:sieve}] We may assume $\nu_1 \le 1$, as otherwise $S_j = 0 = W_j$ and \eqref{basic} holds trivially. Thus, $W_j \ge V_j/2$.
 
@@ -96,7 +99,7 @@ Suppose $j=1$. Then $\nu_1 = 0$ or $1$, and $S_1$ counts either all the integers
 \]
 This gives \eqref{basic} when $j=1$.
 
-We proceed by induction on $j$. Suppose \eqref{basic} holds for $j$, for every $x>1$, every interval $I$ of length $x$ as above, and every choice of classes. Put \(p\coloneqq p_{j+1}\) and \(\nu\coloneqq\nu_{j+1}\). The allowed error increases as we pass from step \(j\) to step \(j+1\); in fact, we always have
+We proceed by induction on $j$. Suppose \eqref{basic} holds for $j$, for every $x>1$, every interval $I$ of length $x$ as above, and every choice of classes. Put \(p\coloneqq p_{j+1}\) and \(\nu\coloneqq\nu_{j+1}\). The error allowed in \eqref{basic} increases as we pass from step \(j\) to step \(j+1\); in fact, we always have
 \begin{equation}\label{growth}
  \frac{E_{j+1}(x)}{E_j(x)}=\frac{1-\nu/p}{(1-2/p)^4}
  \ge\left(1-\frac2p\right)^{-3} > \left(1+\frac{2}{p}\right)^3>1+\frac6p,
@@ -139,10 +142,7 @@ Recall from \eqref{euler} that $\log p/\log x\le 1/8$. Hence,
  \le\left(\frac87\right)^8<3.
 \end{equation}
 
-\subsection*{Case 2.\ \texorpdfstring{\boldmath$V_j< b$}{V smaller than b}} Since $S_{j+1}\ge 0$ and
-$E_{j+1}(x)\ge E_j(x)\ge xW_j\ge xW_{j+1}$, the lower bound is immediate.
-For the upper bound, we use \eqref{growth} and the (trivial!) inequality
-$S_{j+1}\le S_j$ to obtain
+\subsection*{Case 2.\ \texorpdfstring{\boldmath$V_j< b$}{V smaller than b}} The lower bound \(S_{j+1}-xW_{j+1}\ge -E_{j+1}(x)\) is immediate, since \(S_{j+1}\ge 0\) and \(E_{j+1}(x)\ge E_j(x)\ge xW_j\ge xW_{j+1}\). For the upper bound, we use \eqref{growth} and the (trivial!) inequality \(S_{j+1}\le S_j\) to obtain
 \[
  S_{j+1}-xW_{j+1}\le S_j-xW_j+\frac{\nu xW_j}p
  \le\left(1+\frac{\nu}p\right)E_j(x)\le E_{j+1}(x).\qedhere
@@ -155,16 +155,16 @@ is large. We take $I\coloneqq (0,x]$ and cross out the residue classes $0, -2\bm
 
 Let $j$ be the largest positive integer with $V_j \ge b$.
 Such a $j$ exists since $V_1=1>b$ and $V_j\to0$ (by the
-first three inequalities in \eqref{euler}). Then $V_{j}/3 \le V_{j+1} < b$, so that \eqref{basic} gives $S_j \le 2xW_j = xV_j < 3bx = O(x/(\log{x})^2)$.
+first three inequalities in \eqref{euler}). Then $V_{j}/3 \le V_{j+1} < b$, so that \eqref{basic} gives $S_j \le 2xW_j = xV_j < 3bx = O(x/\log^2{x})$.
 
-Since $V_j \ge b$, \eqref{euler} gives $p = p_{j+1}\le x^{1/8}$. Now if $n\le x$ with $n, n+2$ both prime, either $n\le p_j < x^{1/8}$ or $n$ is counted by $S_j$. Hence, the number of such pairs $n,n+2$ is $\ll x^{1/8} + S_j \ll x/\log^2{x}$.
+Since $V_j \ge b$, \eqref{euler} gives $p = p_{j+1}\le x^{1/8}$. If $n\le x$ with $n, n+2$ both prime, either $n\le p_j < x^{1/8}$ or $n$ is counted by $S_j$. Hence, the number of such pairs $n,n+2$ is $\ll x^{1/8} + S_j \ll x/\log^2{x}$.
 \end{proof}
 
 \Needspace{7\baselineskip}
 \section{Almost-prime twins}\label{almost}
 What else can this argument do? In the same 1920 paper, Brun~\cite[p.~32]{brun} shows that
-\begin{quotation} There are infinitely many pairs of numbers differing by 2 among the numbers having at most nine prime factors.\end{quotation}
-(Here prime factors are counted with multiplicity.) This theorem (along with others like it in the same paper) marks the start of what is now a time-honored tradition in analytic number theory: Faced with a seemingly intractable problem about primes, one first tries to solve it for \textsf{almost-primes}, numbers with a bounded number of prime factors.
+\begin{quotation} There are infinitely many pairs of numbers differing by 2 among the numbers having at most nine prime factors [counted with multiplicity].\end{quotation}
+This theorem (along with others like it in the same paper) marks the start of what is now a time-honored tradition in analytic number theory: Faced with a seemingly intractable problem about primes, one first tries to solve it for \textsf{almost-primes}, numbers with a bounded number of prime factors.
 
 Can we recover Brun's result? Let us see first what we get directly from Theorem~\ref{thm:sieve}, applied as in the proof of Theorem~\ref{thm:brun} (so that \(W_j=V_j/2\)).
 
@@ -174,17 +174,17 @@ Let $z$ be a parameter tending to infinity, and choose $j$ with $p_j\le z<p_{j+1
      \prod_{2<q\le z}\left(1-\frac1{(q-1)^2}\right)
  \sim\frac{c^2}{\log^2 z},
 \end{equation}
-where $c\coloneqq 2e^{-\gamma} \sqrt{C_2} > 0$. Here $C_2$ is the twin prime constant appearing in the introduction.
+where $c\coloneqq 2e^{-\gamma} \sqrt{C_2} > 0$. Here $C_2$ is the \textsf{twin prime constant} that appeared in the introduction.
 
-We take $z\coloneqq (x+2)^{1/r}$, with $r$ a fixed positive integer. If $r>16/c$, then
+Let $z\coloneqq (x+2)^{1/r}$, with $r$ a fixed positive integer. If $r>16/c$, then
 $b/V_j \sim (\frac{16}{c} \frac{\log{z}}{\log{x}})^2 \to(16/(rc))^2<1$. So for large $x$, \eqref{basic} yields
 \begin{equation}\label{lower}
  S_j\ge\frac{xV_j}2\left(1-\left(\frac b{V_j}\right)^4\right)
  \gg\frac{x}{\log^2 x}.
 \end{equation}
-If $n$ is counted by $S_j$, both $n$ and $n+2$ have only prime factors exceeding $z$. A product of $r$ such primes is larger than $z^r=x+2$. Hence, $n$ and $n+2$ each have at most \(r-1\) prime factors. Using~\(\gamma=0.5772\dots\) and \(C_2=0.6601\dots\), we find that \(16/c=17.53\dots\), so we may take \(r=18\).\footnote{One can easily compute $C_2$ to the stated precision. Truncating the product at $p\le 10^4$ gives $0.660168\dots$, an overestimate by at most $\sum_{n>5000}1/(4n^2)<1/20000$. For our purposes, however, it would suffice to observe that $C_2\ge\prod_{n\ge1}(1-1/(4n^2))=2/\pi$, by Wallis's formula. This already gives $16/c<18$.} Thus we obtain Brun's assertion with \(9\) replaced by \(17\).
+If $n$ is counted by $S_j$, both $n$ and $n+2$ have only prime factors exceeding $z$. A product of $r$ such primes is larger than $z^r=x+2$. Hence, $n$ and $n+2$ each have at most \(r-1\) prime factors. Using~\(\gamma=0.5772\dots\) and \(C_2=0.6601\dots\), we find that \(16/c=17.53\dots\), so we may take \(r=18\).\footnote{One can easily compute $C_2$ to the stated precision. Truncating the product at $p\le 10^4$ gives $0.660168\dots$, an overestimate by at most $\sum_{n>5000}1/(4n^2)<1/20000$. For our purposes, it suffices to observe that $C_2\ge\prod_{n\ge1}(1-1/(4n^2))=2/\pi$, by Wallis's formula. This already gives $16/c<18$.} This yields Brun's assertion with \(9\) replaced by \(17\).
 
-The bottleneck is the constant $16$ in the definition of $b$. Where did $16$ come from anyway? Suppose we try \(b\coloneqq(A/\log x)^2\). In Case~1, we have \(\sqrt{V_j}\log x\ge A\), while the first three inequalities in \eqref{euler} give \(\sqrt{V_j}\log p\le 2\). Hence,
+The bottleneck is the constant $16$ in the definition of $b$. OK, why did we pick 16 anyway? Suppose we try \(b\coloneqq(A/\log x)^2\). In Case~1, we have \(\sqrt{V_j}\log x\ge A\), while the first three inequalities in \eqref{euler} give \(\sqrt{V_j}\log p\le 2\). Hence,
 \[
 \frac{\log p}{\log x}
 =\frac{\sqrt{V_j}\log p}{\sqrt{V_j}\log x}
@@ -192,7 +192,7 @@ The bottleneck is the constant $16$ in the definition of $b$. Where did $16$ com
 \]
 To ensure \(\log p/\log x\le 1/8\), as used in \eqref{ratio}, we took \(A=2\cdot 8 = 16\).
 
-In fact, we do not really need \(\log p/\log x\le 1/8\) in \eqref{ratio}. It would suffice to have \(\log p/\log x\le 1/7.9\), since \((7.9/6.9)^8<3\). Furthermore, taking \(z=p-1\) in \eqref{mertens}, where as before \(p=p_{j+1}\), we see that \(\sqrt{V_j}\log p\to c\). This suggests taking \(A=7.9c\). Of course, knowing that \(\sqrt{V_j}\log p\to c\) does not entitle us to assume that \(\sqrt{V_j}\log p\le c\), even for all sufficiently large \(j\). So we must tread a bit carefully. But we can do essentially as suggested.
+In fact, we do not really need \(\log p/\log x\le 1/8\) in \eqref{ratio}. It would suffice to have \(\log p/\log x\le 1/7.9\), since \((7.9/6.9)^8<3\). Furthermore, with \(p=p_{j+1}\) as before, we see on taking \(z=p-1\) in \eqref{mertens} that \(\sqrt{V_j}\log p\to c\). This suggests taking \(A=7.9c\). Of course, knowing that \(\sqrt{V_j}\log p\to c\) does not entitle us to assume that \(\sqrt{V_j}\log p\le c\), even for all sufficiently large \(j\). With a little care, however, we can do essentially as suggested.
 
 \begin{theorem}\label{thm:stronger} For some absolute constant $H\ge 1$, Theorem~\ref{thm:sieve} holds with
 \begin{equation}\label{sharper}
@@ -201,31 +201,33 @@ In fact, we do not really need \(\log p/\log x\le 1/8\) in \eqref{ratio}. It wou
 whenever $x>H$.
 \end{theorem}
 
-\begin{proof} As before, we may assume that $\nu_1\le 1$. We defer the choice of $H$, focusing first on the induction step. The inequality \eqref{growth} and Case~2 carry through verbatim. In Case~1, $V_j\ge b$, and so
+\begin{proof} As before, we may assume that $\nu_1\le 1$. 
+
+We defer the choice of $H$, focusing first on the induction step. The inequality \eqref{growth} and Case~2 carry through verbatim. In Case~1, $V_j\ge b$, and so
 \[
  \frac{\log p}{\log(x/H)} \le \frac{\sqrt{V_j}\log p}{7.9c} \longrightarrow \frac{1}{7.9}<1.
 \]
-Thus, for all large $j$ we have $x/p>H$, allowing us to invoke the induction hypothesis. Moreover, we have in place of \eqref{ratio}
+Thus, for all large $j$ we have $x/p>H$, allowing us to invoke the induction hypothesis. Moreover, we have in place of \eqref{ratio} that
 \[
  \frac{pE_j(x/p)}{E_j(x)}
  =\left(1-\frac{\log p}{\log(x/H)}\right)^{-8}
  \le\left(1-\frac{\sqrt{V_j}\log p}{7.9c}\right)^{-8}
  \longrightarrow\left(\frac{7.9}{6.9}\right)^8<3.
 \]
-So the induction step goes through for $j\ge j_0$, with $j_0$ a certain absolute constant. In particular, $j_0$ is independent of $H$.
+So the induction step goes through for $j\ge j_0$, where $j_0$ can be chosen as an absolute constant. In particular, $j_0$ is independent of $H$.
 
 Suppose now that $1\le j\le j_0$. By the Chinese remainder theorem, the sieve through $p_j$ leaves exactly $W_j p_1\cdots p_j$ residue classes modulo $p_1\cdots p_j$. Each contributes $x/(p_1\cdots p_j)$ integers to $S_j$, with an error of at most $1$. Thus
 \[
  |S_j-xW_j|\le W_j p_1\cdots p_{j_0}.
 \]
-Since $V_j\le 1$, we have
+Since $V_j\le 1$ and $H\ge 1$, we have
 \[
  \frac{E_j(x)}{W_j}\ge x\left(\frac{7.9c}{\log x}\right)^8\longrightarrow\infty.
 \]
 Since $x>H$, we need only choose $H$ sufficiently large.
 \end{proof}
 
-Theorem~\ref{thm:stronger} yields the following modest improvement on Brun's result.
+With Theorem~\ref{thm:stronger} in hand, we can do a bit better than Brun.
 
 \begin{corollary}\label{seven}
 For $\gg x/\log^2 x$ positive integers $n\le x$, both $n$ and $n+2$ have at most
@@ -235,11 +237,11 @@ seven prime factors, counted with multiplicity.
 \begin{proof} We proceed as before, this time taking $z\coloneqq (x+2)^{1/8}$ and applying Theorem~\ref{thm:stronger} in place of Theorem~\ref{thm:sieve}. With $b$ as in \eqref{sharper}, $b/V_j\to(7.9/8)^2<1$.
 Hence, \eqref{lower} holds with $r=8$.\end{proof}
 
-Corollary~\ref{seven} goes back to Rademacher~\cite{rademacher}. By now, much more is known. In 1973, Chen~\cite[p.~158, Theorem~II]{chen} showed that there are infinitely many $p$ for which $p+2$ is prime or a product of two primes. But our interest here is in the simplicity of the method.
+Corollary~\ref{seven} is due to Rademacher~\cite{rademacher}. It leaves considerable room for improvement. In 1973, Chen~\cite[p.~158, Theorem~II]{chen} showed that there are infinitely many $p$ for which $p+2$ is prime or a product of two primes. But our interest here is in the simplicity of the method.
 
 \Needspace{6\baselineskip}
 \section{A \texorpdfstring{$k$}{k}-residue sieve}
-We now come to what Erd\H{o}s~\cite[p.~234]{erdos} has called ``the essential result proved by Viggo Brun.''
+We now come to what Erd\H{o}s~\cite[p.~234]{erdos} called ``the essential result proved by Viggo Brun.''
 
 \begin{theorem}\label{thm:kresidue}
 For each positive integer $k$, there are positive constants
@@ -252,12 +254,12 @@ modulo $p$. Then the number of surviving integers in $I$ is
  \left(1-\frac{\nu(p)}p\right).
 \]
 \end{theorem}
-For $k=1$ or $2$, Theorem~\ref{thm:stronger} allows us to take $\epsilon = \frac{1}{8}$. We now show that for $k\ge 2$, Theorem~\ref{thm:kresidue} holds with $\epsilon =\frac{1}{4k}$.
+When $k=1$ or $2$, Theorem~\ref{thm:kresidue} follows from Theorem~\ref{thm:stronger}, with $\epsilon = \frac{1}{8}$. The proof below shows that when $k\ge 2$, we can take $\epsilon =\frac{1}{4k}$.
 
 \begin{proof} Let $k\ge 2$. We return to the notation of \S\ref{sieve}, writing $\nu_i\coloneqq\nu(p_i)$.
 For the moment, we sieve by the first \(j\) primes, with \(j\) arbitrary.
 We may assume that $\nu_i<p_i$ for every $i$, since otherwise $S_j=W_j=0$ once $j\ge i$.
-We retain the definitions of $S_j$ and $W_j$ but now put
+We retain the earlier definitions of $S_j$ and $W_j$ but now put
 \[
  V_j\coloneqq\prod_{\substack{i\le j\\p_i>k}}\left(1-\frac{k}{p_i}\right).
 \]
@@ -279,13 +281,13 @@ With $p\coloneqq p_{j+1}>k$, we have in place of \eqref{growth} that
 \begin{equation}\label{growth2}
  \frac{E_{j+1}(x)}{E_j(x)}\ge\left(1-\frac kp\right)^{-3}>1+\frac{3k}p.
 \end{equation}
-In Case~1, $V_j\ge b$, so that
+Suppose we are in Case~1, where $V_j\ge b$. Then
 \[
  \frac{\log p}{\log(x/H)}
  \le\frac{V_j^{1/k}\log p}{3.95kc_k}
  \longrightarrow\frac1{3.95k}<1.
 \]
-Thus, for all large $j$, we have $x/p>H$. Moreover, in place of \eqref{ratio} we have
+Thus, for all large $j$, we have $x/p>H$. Furthermore (cf.~\eqref{ratio}), 
 \[
  \frac{pE_j(x/p)}{E_j(x)}
  \le\left(1-\frac{V_j^{1/k}\log p}{3.95kc_k}\right)^{-4k}
@@ -294,30 +296,68 @@ Thus, for all large $j$, we have $x/p>H$. Moreover, in place of \eqref{ratio} we
 Since $k\ge 2$, Bernoulli's inequality gives
 \[
  \left(1-\frac{1}{3.95k}\right)^{k/2}\ge 1-\frac{1}{7.9},
- \qquad\text{whence}\qquad
+ \qquad\text{so that}\qquad
  \left(1-\frac{1}{3.95k}\right)^{-4k}\le\left(\frac{7.9}{6.9}\right)^8<3.
 \]
-So $E_j(x/p)\le (3/p)E_j(x)$ for all sufficiently large $j$.
+Hence, $E_j(x/p)\le (3/p)E_j(x)$ for all sufficiently large $j$.
 Since we sieve out at most $k$ classes modulo $p$, this, along with \eqref{growth2}, disposes of
 Case~1. Case~2 is unchanged.
 
-Thus, the induction step goes through
+So our induction step goes through
 for $j\ge j_0$, where $j_0$ depends only on $k$. For $1\le j\le j_0$,
 we have as before that
 \[
  |S_j-xW_j|\le W_j p_1\cdots p_{j_0},\qquad\text{while}\qquad
  \frac{E_j(x)}{W_j}\ge x\left(\frac {3.95k c_k}{\log x}\right)^{4k}\longrightarrow\infty.
 \]
-So the cases where $j\le j_0$ are covered by choosing $H$ sufficiently large.
+Thus the cases where $j\le j_0$ are covered by choosing $H$ sufficiently large.
 
 Taking $j\coloneqq\pi(x^{1/(4k)})$, we find that
 $b/V_j\to(3.95/4)^k<1$. Theorem~\ref{thm:kresidue} now follows immediately from \eqref{eq:ksieve}.
 \end{proof}
 
-\Needspace{8\baselineskip}
-\noindent\textbf{An asymptotic formula.} When is our original guess \(S_j\approx xW_j\) actually an asymptotic formula?
+\begin{rmk} How much can we improve $\epsilon =\frac{1}{4k}$? There is nothing sacred about the fourth power in \eqref{eq:ksieve}. Suppose we try $E_j(x)\coloneqq xW_j(b/V_j)^r$ and $b\coloneqq (ac_k/\log(x/H))^k$, where $r>2$ and $a>1$. Then in place of \eqref{growth2},
+\[
+ \frac{E_{j+1}(x)}{E_j(x)}
+ \ge\left(1-\frac kp\right)^{1-r}
+ >1+\frac{(r-1)k}{p}.
+\]
 
-Let $I$ be a half-open interval of length $x>1$. For each prime $p\le z$, cross out the integers in $I$ belonging to $\nu(p)\le k$ specified residue classes modulo $p$. Put $j\coloneqq\pi(z)$ and $u\coloneqq\log x/\log z$. We let $S_j$ and $W_j$ have their usual meanings.
+So in Case~1, the induction goes through as long as $pE_j(x/p)/E_j(x)\le r-1$. (Case~2 can be handled just as before, so we ignore it here.) As $j\to\infty$,
+\[
+ \frac{pE_j(x/p)}{E_j(x)}
+ \le\left(1-\frac{V_j^{1/k}\log p}{ac_k}\right)^{-rk}
+ \longrightarrow\left(1-\frac1a\right)^{-rk}.
+\]
+As before, we can dispose of any finite number of initial cases for $j$ by choosing \(H\) sufficiently large. Hence, it is enough to have
+\[
+ \left(1-\frac1a\right)^{-rk}<r-1,
+ \qquad\text{i.e.,}\qquad
+ a>\frac{1}{1-(r-1)^{-1/(rk)}}.
+\]
+We may then take any $\epsilon<1/a$ in Theorem~\ref{thm:kresidue}.
+
+How small can we make $a$? Keeping $k$ fixed, we wish to choose $r>2$
+in order to minimize
+\[
+ \frac{1}{1-(r-1)^{-1/(rk)}};
+\]
+equivalently, we would like to maximize $\log(r-1)/r$. A short calculus exercise shows that the maximum is $1/\xi$, attained at $r=\xi+1$, where
+$\xi=3.591121\dots$ is the solution of $\xi\log\xi=\xi+1$.
+Thus, we may take any $0<\epsilon<1-e^{-1/(\xi k)}$
+in Theorem~\ref{thm:kresidue}. Here
+$1-e^{-1/(\xi k)}\sim 1/(\xi k)$ as $k\to\infty$.
+
+Experts may recall that the same constant $\xi$ turns up in the analysis of the Rosser--Iwaniec $\beta$-sieve (see Iwaniec~\cite[p.~177, formula~(2.10)]{iwaniec-rosser}). We have made no mention of sieve weights. One can show,
+however, that our induction gives rise to upper and lower
+bound sieves with weights rather similar to those of Rosser
+and Iwaniec (cf.~\cite[p.~179, formula~(3.6)]{iwaniec-rosser}).
+\end{rmk}
+
+\Needspace{8\baselineskip}
+\noindent\textbf{Asymptotics in the sieve.} When is our original guess \(S_j\approx xW_j\) actually an asymptotic formula?
+
+Let $I$ be a half-open interval of length $x>1$. For each prime $p\le z$, cross out the integers in $I$ belonging to $\nu(p)\le k$ specified residue classes modulo $p$. Put $j\coloneqq\pi(z)$ and $u\coloneqq\log x/\log z$. We let $S_j$ and $W_j$ have their now-familiar meanings.
 
 \begin{corollary}[Fundamental lemma of the $k$-residue sieve]\label{cor:fun} If $2 \le z \le x$, then
 \[
@@ -326,12 +366,18 @@ Let $I$ be a half-open interval of length $x>1$. For each prime $p\le z$, cross 
 \end{corollary}
 
 \begin{proof} We may assume that $W_j>0$, since otherwise $S_j=0$.
-We may also assume that $k\ge 2$, as the case $k=1$ follows from the case $k=2$ (since $u\ge 1$).
+We may also suppose that $k\ge 2$, as the case $k=1$ follows
+from the case $k=2$ (since $u\ge 1$).
 
-For $x>H^2$, we have $\log(x/H)\ge\tfrac12\log x$. Since $V_j\asymp_k(\log z)^{-k}$,
-we have $b/V_j\ll_k u^{-k}$, and \eqref{eq:ksieve} gives the result.
-If $x\le H^2$, then $j$ and $u$ are bounded in terms of $k$, and $W_j\ge 1/(p_1\cdots p_j)\gg_k 1$. Since $S_j\le x+1$, the corollary follows on increasing the implied constant.\end{proof}
+Suppose first that $x>H^2$. Then $\log(x/H)\ge\tfrac12\log x$.
+This, along with $V_j\asymp_k(\log z)^{-k}$, gives
+$b/V_j\ll_k u^{-k}$, and the result follows from \eqref{eq:ksieve}.
 
+If $x\le H^2$, then $j$ and $u$ are bounded in terms of $k$,
+and $W_j\ge 1/(p_1\cdots p_j)\gg_k 1$.
+Since $S_j\le x+1$, the corollary follows on increasing
+the implied constant.
+\end{proof}
 Thus, provided $W_j>0$, we have $S_j\sim xW_j$ whenever
 $z=x^{o(1)}$ (equivalently, when $u\to\infty$), uniformly in $I$ and the choice of residue classes.
 
@@ -353,9 +399,7 @@ sieves, actually. I mean, I wrote a book on Sieve Theory
 afterwards, so I know that probably that's the dumbest
 sieve to start with.''}
 
-Most of the time, Theorem~\ref{thm:kresidue} or Corollary~\ref{cor:fun} suffices (cf.~Halberstam and Richert~\cite[p.~100]{new-look}). We give a small sample of applications, contenting ourselves with a hint or two in each case.
-
-Below, an \textsf{$r$-almost prime} is a positive integer having at most $r$
+Most of the time when this phrase appears, Theorem~\ref{thm:kresidue} or Corollary~\ref{cor:fun} suffices (cf.~Halberstam and Richert~\cite[p.~100]{new-look}). We give a small sample of applications, contenting ourselves with a hint or two in each case. Below, an \textsf{$r$-almost prime} is a positive integer having at most $r$
 prime factors, counted with multiplicity.
 
 \noindent\emph{Goldbach's problem.} Put $R(N)\coloneqq\#\{(p,q):p+q=N\}$. For all large even $N$,
@@ -365,6 +409,8 @@ R(N)\ll R_{\text{order}}(N)\coloneqq\frac{N}{\log^2 N}\prod_{\substack{p\mid N\\
 On the other hand, the number of representations of $N$ as a sum of two
 $7$-almost primes is $\gg R_{\text{order}}(N)$.
 \begin{sievenote}{Hint} Sieve the interval $(0,N]$, crossing out the classes $0,N\bmod{p}$ for $p \le N^{1/8}$. The two classes coincide precisely when $p\mid N$, and at most seven prime divisors of $N$ exceed $N^{1/8}$.
+At most $2N^{1/8}$ representations $N=p+q$ are lost
+in the sieving.
 \end{sievenote}
 \begin{sievenote}{State of the art} Hardy and Littlewood~\cite[p.~32, Conjecture~A]{hardy-littlewood} conjectured that $R(N) \sim 2C_2 R_{\text{order}}(N)$ as $N\to\infty$ through even numbers.
 Lichtman~\cite[Theorem~1.2]{lichtman} has bounded $R(N)$ by $3.3907+o(1)$ times the Hardy--Littlewood prediction. Chen~\cite[Theorem~I]{chen} proved that the lower bound in the almost-prime result still holds even if we insist that one summand be prime and the other a $2$-almost prime.
@@ -428,18 +474,23 @@ Note that for fixed $p$ these classes are distinct, since $d\le(p+1)/4<p$.
 Apply Theorem~\ref{thm:kresidue} and Mertens' theorem for arithmetic progressions, choosing $k$ so that $\sum_{d\le k}1/\varphi(4d)>A$.
 \end{sievenote}
 \begin{sievenote}{State of the art}
-Vaughan~\cite{vaughan} proved in 1970 that $E(x)\ll x\exp(-c_0(\log x)^{2/3})$ for some $c_0>0$. Dahan~\cite{dahan} obtained the exponent $5/7-o(1)$. The exponent $3/4$ appears in two recent papers, one by Kandukoori, Ramesh and Kumar~\cite[Theorem~1]{kandukoori} and the other by Trybushnyi~\cite{trybushnyi}.
+Vaughan~\cite{vaughan} proved in 1970 that $E(x)\ll x\exp(-c_0(\log x)^{2/3})$ for some $c_0>0$. Recent improvements on the exponent $2/3$ include
+$5/7-o(1)$ by Dahan~\cite{dahan} and $3/4$ by both
+Kandukoori, Ramesh, and Kumar~\cite[Theorem~1]{kandukoori}
+and Trybushnyi~\cite{trybushnyi}.
 \end{sievenote}
 
 \Needspace{9\baselineskip}
-The reader will have noticed that in all five examples we were able to get by with Theorem~\ref{thm:kresidue} and its proof. What about Corollary~\ref{cor:fun}? Let \(\omega(n)\) denote the number of distinct prime factors of \(n\). According to a celebrated theorem of Erd\H{o}s and Kac, \((\omega(n)-\log\log n)/\sqrt{\log\log n}\) is asymptotically normally distributed. In their original proof, Erd\H{o}s and Kac make essential use of the estimate \(S_j\sim xW_j\) with just the class \(0\bmod p\) crossed out for each \(p\le z=x^{o(1)}\). In fact, they call this the ``deepest'' part of the proof~\cite[pp.~739--740, 742]{erdos-kac}.
+The reader will have noticed that in all five examples we were able to get by with Theorem~\ref{thm:kresidue} and its proof. What about Corollary~\ref{cor:fun}? Let \(\omega(n)\) denote the number of distinct prime factors of \(n\). According to a celebrated theorem of Erd\H{o}s and Kac, \((\omega(n)-\log\log n)/\sqrt{\log\log n}\) has a standard normal limiting distribution. In their original proof, Erd\H{o}s and Kac make essential use of the estimate \(S_j\sim xW_j\) with just the class \(0\bmod p\) crossed out for each \(p\le z=x^{o(1)}\). In fact, they call this the ``deepest'' part of the proof~\cite[pp.~739--740, 742]{erdos-kac}.
 
-We hope that the next time the reader encounters the words ``by Brun's sieve'' in a paper of Erd\H{o}s, the interruption will be brief!
+The author will have succeeded if the prospect of encountering the words ``by Brun's sieve'' in a paper of Erd\H{o}s now seems a bit less daunting!
 
 \section{Use of AI}
 This article was produced in collaboration with ChatGPT Astra 6.3. It is part of the author's ongoing project to enlist LLMs in the search for simpler proofs of ``canonical'' theorems in number theory. The author's contribution to the present paper is purely expository. He takes no credit for any of the new mathematics.
 
-A Lean formalization of the proofs of all four theorems and both corollaries in this paper was produced by OpenAI Codex and is available at \url{https://github.com/twonth/astra-sieve-lean}. The formalized results use only Lean's standard axioms of propositional extensionality (\texttt{propext}), classical choice (\texttt{Classical.choice}), and quotient soundness (\texttt{Quot.sound}).
+A Lean formalization of the proofs of all four theorems and both corollaries in this paper was produced by OpenAI Codex and is available at \url{https://github.com/twonth/astra-sieve-lean}. 
+% It uses the formalization of Mertens' theorem from the \href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd}{\texttt{PrimeNumberTheoremAnd}} project. 
+The formalized results use only Lean's standard axioms of propositional extensionality (\texttt{propext}), classical choice (\texttt{Classical.choice}), and quotient soundness (\texttt{Quot.sound}).
 
 
 P.\,P.~thanks OpenAI and Anthropic for providing complimentary access through the ChatGPT for Academic Researchers program and the Claude Team plan for scientists, respectively.
@@ -520,6 +571,10 @@ Acta Arith. \textbf{66} (1994), 359--368.
 \bibitem{iwaniec}
 H. Iwaniec, \href{https://doi.org/10.1007/BF01578070}{\emph{Almost-primes represented by quadratic polynomials}},
 Invent. Math. \textbf{47} (1978), 171--188.
+
+\bibitem{iwaniec-rosser}
+\bysame, \href{https://doi.org/10.4064/aa-36-2-171-202}{\emph{Rosser's sieve}},
+Acta Arith. \textbf{36} (1980), 171--202.
 
 \bibitem{kandukoori}
 S. Kandukoori, S. Ramesh, and P. Kumar, \href{https://sushaan-k.github.io/erdos-straus/paper.pdf}{\emph{An improved bound for the exceptional set of the Erd\H{o}s--Straus equation}},
