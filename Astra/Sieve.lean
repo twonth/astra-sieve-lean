@@ -1070,107 +1070,66 @@ lemma log_bound_pow {y : ℝ} (hy : 1 < y) {m : ℕ} (hm : 0 < m) :
   refine (pow_le_pow_left₀ (log_pos hy).le h m).trans ?_
   rw [mul_pow,he,mul_comm]
 
-lemma weight_lower {k : ℕ} {z : ℝ} {R : Classes} (hR : Admissible k z R)
-    (a x : ℝ) (l : Bool) :
-    floorWeight k * Vk k z ≤ W z R ∨ (S a x z l R = 0 ∧ W z R = 0) := by
-  by_cases h : ∃ p ∈ primes z, R p = range p
-  · obtain ⟨p,hp,he⟩ := h
-    exact Or.inr (blocked hp he a x l)
-  left
-  let T := (primes z).filter (fun p => ¬ k < p)
-  have sub : T ⊆ primes k := by
-    intro q hq
-    obtain ⟨hm,hle⟩ := mem_filter.mp hq
-    exact (primes_nat k q).mpr ⟨le_of_not_gt hle,(mem_filter.mp hm).2⟩
-  have hsmall : floorWeight k ≤ ∏ q ∈ T, (1 - ((R q).card:ℝ)/q) := by
-    unfold floorWeight
-    rw [← prod_sdiff sub]
-    refine (mul_le_of_le_one_left (by positivity) ?_).trans ?_
-    · apply prod_le_one₀ (by intros; positivity)
-      intro q hq
-      have hp := (mem_filter.mp (mem_sdiff.mp hq).1).2
-      exact (div_le_one (by exact_mod_cast hp.pos)).mpr (by exact_mod_cast hp.pos)
-    · apply prod_le_prod₀ (by intros; positivity)
-      intro q hq
-      have hm := (mem_filter.mp hq).1
-      have hp : (0:ℝ) < q := by exact_mod_cast (mem_filter.mp hm).2.pos
-      have ht : (R q).card < q := by
-        apply lt_of_not_ge
-        intro he
-        exact h ⟨q,hm,eq_of_subset_of_card_le (hR q hm).1 ((card_range q).trans_le he)⟩
-      rw [le_sub_iff_add_le, ← add_div, div_le_iff₀ hp,one_mul,add_comm]
-      exact_mod_cast ht
-  have hlarge : Vk k z ≤ ∏ q ∈ (primes z).filter (k < ·), (1 - ((R q).card:ℝ)/q) := by
-    apply prod_le_prod₀
-    · intro q hq
-      have hq' := (mem_filter.mp hq).2
-      have hpos := (Nat.zero_le k).trans_lt hq'
-      exact sub_nonneg.mpr ((div_le_one (by exact_mod_cast hpos)).mpr (by exact_mod_cast hq'.le))
-    · intro q hq
-      exact sub_le_sub_left (div_le_div_of_nonneg_right
-        (by exact_mod_cast (hR q (mem_filter.mp hq).1).2) (by positivity)) _
-  unfold W
-  rw [← prod_filter_mul_prod_filter_not (primes z) (k < ·),mul_comm (floorWeight k)]
-  exact mul_le_mul hlarge hsmall (floorWeight_pos _).le ((Vk_pos _ _).le.trans hlarge)
+open Filter in
+/-- The lower bound for the error per unit weight tends to infinity. -/
+lemma error_per_weight (k : ℕ) {A : ℝ} (hA : 0 < A) :
+    Tendsto (fun x : ℝ => x * (A / log x ^ k)^4) atTop atTop := by
+  apply tendsto_atTop.2
+  intro D
+  let m := k * 4 + 1
+  filter_upwards [eventually_gt_atTop (1 : ℝ),
+    tendsto_log_atTop.eventually_ge_atTop (D * (m:ℝ)^m / A^4)] with x hx h
+  have hl := log_pos hx
+  have hx0 : 0 < x := by linarith
+  by_cases hd : D ≤ 0
+  · exact hd.trans (by positivity)
+  rw [div_pow, ← pow_mul, ← mul_div_assoc]
+  apply (le_div_iff₀ (by positivity)).mpr
+  apply le_of_mul_le_mul_right _ hl
+  calc
+    _ = D * log x ^ m := by unfold m; rw [pow_succ]; ring
+    _ ≤ D * ((m:ℝ)^m * x) :=
+      mul_le_mul_of_nonneg_left (log_bound_pow hx (Nat.succ_pos _)) (le_of_not_ge hd)
+    _ = D * (m:ℝ)^m * x := by ring
+    _ ≤ log x * A^4 * x :=
+      mul_le_mul_of_nonneg_right ((div_le_iff₀ (by positivity : 0 < A^4)).mp h) hx0.le
+    _ = _ := by ring
 
-lemma initial {k : ℕ} (hk : 0 < k) (N : ℕ) {A : ℝ} (hA : 0 < A) :
+/-- Keep W in the CRT bound, so the comparison also covers W = 0. -/
+lemma initial {k : ℕ} (N : ℕ) {A : ℝ} (hA : 0 < A) :
     ∃ H : ℝ, 1 ≤ H ∧ ∀ n : ℕ, n ≤ N → Estimate k H (B k A H) n (Vk k n) := by
-  let m := k * 4
-  have hm : 0 < m := by unfold m; omega
-  let D := period N
-  let w := floorWeight k
-  have hw : 0 < w := floorWeight_pos k
-  let H := max 1 (D * (m:ℝ)^m / (w*A^4))
-  have hH : 1 ≤ H := le_max_left .. 
-  have hH0 : 0 < H := by linarith
+  obtain ⟨X,hX⟩ := Filter.eventually_atTop.1
+    ((error_per_weight k hA).eventually_ge_atTop (period N))
+  let H := max 1 X
+  have hH : 1 ≤ H := le_max_left ..
+  have hH0 : 0 < H := one_pos.trans_le hH
   refine ⟨H,hH,?_⟩
   intro n hn a x l R hx hR
   have hx0 := hH0.trans hx
-  rcases weight_lower hR a x l with hW|⟨hs,hw'⟩
-  · change w * Vk k n ≤ W n R at hW
-    have hW0 := (mul_pos hw (Vk_pos k n)).trans_le hW
-    have hy := (one_lt_div hH0).mpr hx
-    have hl := log_pos hy
-    have hb : 0 < B k A H x := by unfold B; positivity
-    have hV : B k A H x ≤ B k A H x / Vk k n :=
-      le_div_self hb.le (Vk_pos _ _) (Vk_le _ _)
-    refine (finite_error k n a x l R hx0.le hR).trans ?_
-    have hWu : W n R ≤ 1 := by
-      apply prod_le_one₀
-      · intro q hq
-        have hp : (0:ℝ) < q := by exact_mod_cast (mem_filter.mp hq).2.pos
-        exact sub_nonneg.mpr ((div_le_one hp).mpr (by exact_mod_cast (card_le_card (hR q hq).1).trans (card_range q).le))
-      · intros; exact sub_le_self _ (by positivity)
-    refine ((mul_le_of_le_one_right (period_pos n).le hWu).trans (period_mono hn)).trans ?_
+  have hl := log_pos ((one_lt_div hH0).mpr hx)
+  have hlog := log_le_log (div_pos hx0 hH0) (div_le_self hx0.le hH)
+  have hlx := hl.trans_le hlog
+  have hb : A / log x ^ k ≤ B k A H x / Vk k n := by
     calc
-      D ≤ x * w * (B k A H x)^4 := by
-        have hD : 0 < D := period_pos N
-        have hbig : D * (m:ℝ)^m ≤ H * (w*A^4) :=
-          (div_le_iff₀ (by positivity)).mp (le_max_right _ _)
-        unfold B
-        rw [div_pow, ← pow_mul, ← mul_div_assoc]
-        apply (le_div_iff₀ (by positivity)).mpr
-        calc
-          _ ≤ D * ((m:ℝ)^m * (x/H)) :=
-            mul_le_mul_of_nonneg_left (log_bound_pow hy hm) hD.le
-          _ = D * (m:ℝ)^m * (x/H) := by ring
-          _ ≤ H * (w*A^4) * (x/H) := by gcongr
-          _ = _ := by field_simp
-      _ = x * (w * Vk k n) * ((B k A H x / Vk k n) * (B k A H x)^3) := by
-        have hp := Vk_pos k n
-        field_simp
-      _ ≤ x * W n R * ((B k A H x / Vk k n) * (B k A H x / Vk k n)^3) := by
-        have hp := Vk_pos k n
-        gcongr
-      _ = _ := by ring
-  · rw [hs,hw']; simp
+      _ ≤ B k A H x := div_le_div_of_nonneg_left hA.le (pow_pos hl k)
+        (pow_le_pow_left₀ hl.le hlog k)
+      _ ≤ _ := le_div_self (by unfold B; positivity) (Vk_pos _ _) (Vk_le _ _)
+  have hw := W_nonneg hR
+  refine (finite_error k n a x l R hx0.le hR).trans ?_
+  calc
+    _ ≤ period N * W n R := mul_le_mul_of_nonneg_right (period_mono hn) hw
+    _ ≤ (x * (A / log x ^ k)^4) * W n R :=
+      mul_le_mul_of_nonneg_right (hX x ((le_max_right 1 X).trans hx.le)) hw
+    _ = x * W n R * (A / log x ^ k)^4 := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hb 4)
+      (mul_nonneg hx0.le hw)
 
 theorem uniform_estimate {k : ℕ} (hk : 0 < k) {t A : ℝ} (hA : 0 < A)
     (ht : 0 < t) (ht' : t < 1) (hpow : (1/(1-t))^(4*k) ≤ 3)
     (N : ℕ) (hN : k ≤ N)
     (hlim : ∀ n : ℕ, N ≤ n → Vk k n * log ((n:ℝ)+1)^k ≤ A * t^k) :
     ∃ H : ℝ, 1 ≤ H ∧ ∀ z : ℝ, Estimate k H (B k A H) z (Vk k z) := by
-  obtain ⟨H,hH,hinit⟩ := initial hk N hA
+  obtain ⟨H,hH,hinit⟩ := initial N hA
   have hH0 : 0 < H := by linarith
   have main (n : ℕ) : Estimate k H (B k A H) n (Vk k n) := by
     induction n with

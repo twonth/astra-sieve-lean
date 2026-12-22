@@ -216,11 +216,11 @@ So the induction step goes through for $j\ge j_0$, with $j_0$ a certain absolute
 
 Suppose now that $1\le j\le j_0$. By the Chinese remainder theorem, the sieve through $p_j$ leaves exactly $W_j p_1\cdots p_j$ residue classes modulo $p_1\cdots p_j$. Each contributes $x/(p_1\cdots p_j)$ integers to $S_j$, with an error of at most $1$. Thus
 \[
- |S_j-xW_j|\le p_1\cdots p_j\le p_1\cdots p_{j_0}.
+ |S_j-xW_j|\le W_j p_1\cdots p_{j_0}.
 \]
-Since $W_j\ge V_j/2$, we have
+Since $V_j\le 1$, we have
 \[
- E_j(x)\ge\frac{x}{2}\left(\frac{7.9c}{\log x}\right)^8\longrightarrow\infty.
+ \frac{E_j(x)}{W_j}\ge x\left(\frac{7.9c}{\log x}\right)^8\longrightarrow\infty.
 \]
 Since $x>H$, we need only choose $H$ sufficiently large.
 \end{proof}
@@ -261,7 +261,6 @@ We retain the definitions of $S_j$ and $W_j$ but now put
 \[
  V_j\coloneqq\prod_{\substack{i\le j\\p_i>k}}\left(1-\frac{k}{p_i}\right).
 \]
-Thus, $W_j\ge V_j/P$, where $P$ is the product of the primes $\le k$.
 Since $(1-k/q)(1-1/q)^{-k}=1+O_k(q^{-2})$, Mertens' theorem implies the existence of a $c_k > 0$ with
 \[
  V_j\sim\left(\frac{c_k}{\log z}\right)^k\qquad(p_j\le z<p_{j+1},\ z\to\infty).
@@ -304,10 +303,10 @@ Case~1. Case~2 is unchanged.
 
 Thus, the induction step goes through
 for $j\ge j_0$, where $j_0$ depends only on $k$. For $1\le j\le j_0$,
-we have as before
+we have as before that
 \[
- |S_j-xW_j|\le p_1\cdots p_{j_0},\qquad\text{while}\qquad
- E_j(x)\ge\frac{x}{P}\left(\frac {3.95k c_k}{\log x}\right)^{4k}\longrightarrow\infty.
+ |S_j-xW_j|\le W_j p_1\cdots p_{j_0},\qquad\text{while}\qquad
+ \frac{E_j(x)}{W_j}\ge x\left(\frac {3.95k c_k}{\log x}\right)^{4k}\longrightarrow\infty.
 \]
 So the cases where $j\le j_0$ are covered by choosing $H$ sufficiently large.
 
@@ -440,10 +439,10 @@ We hope that the next time the reader encounters the words ``by Brun's sieve'' i
 \section{Use of AI}
 This article was produced in collaboration with ChatGPT Astra 6.3. It is part of the author's ongoing project to enlist LLMs in the search for simpler proofs of ``canonical'' theorems in number theory. The author's contribution to the present paper is purely expository. He takes no credit for any of the new mathematics.
 
-P.\,P.~thanks OpenAI and Anthropic for providing complimentary access through the ChatGPT for Academic Researchers program and the Claude Team plan for scientists, respectively.
-
 A Lean formalization of the proofs of all four theorems and both corollaries in this paper was produced by OpenAI Codex and is available at \url{https://github.com/twonth/astra-sieve-lean}. The formalized results use only Lean's standard axioms of propositional extensionality (\texttt{propext}), classical choice (\texttt{Classical.choice}), and quotient soundness (\texttt{Quot.sound}).
 
+
+P.\,P.~thanks OpenAI and Anthropic for providing complimentary access through the ChatGPT for Academic Researchers program and the Claude Team plan for scientists, respectively.
 \begin{thebibliography}{99}
 \bibitem{alexanderson}
 G. L. Alexanderson, \emph{Atle Selberg}, in \emph{Fascinating Mathematical People:
