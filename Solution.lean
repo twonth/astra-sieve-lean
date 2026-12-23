@@ -1,2 +1,2 @@
 import Astra.Seven
-import Astra.FundBounds
+import Astra.Footnote

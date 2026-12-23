@@ -37,6 +37,14 @@ example (k : ℕ) (hk : 0 < k) :
         |S a x z l R - x * W z R| ≤
           x * W z R * (C / (log x / log z)^(4*k)) := Astra.fundamentalLemma k hk
 
+/- Footnote 3. -/
+example (k : ℕ) (hk : 0 < k) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (a x z : ℝ) (l : Bool) (R : Classes),
+      2 ≤ z → z ≤ x → Admissible k z R →
+        let u := log x / log z
+        |S a x z l R - x * W z R| ≤ x * W z R * (C * exp (-u / 3) / u^(4*k)) :=
+  Astra.fundamentalLemmaExp k hk
+
 end Astra
 
 #print axioms Astra.brun
@@ -45,4 +53,5 @@ end Astra
 #print axioms Astra.almostPrimeTwins
 #print axioms Astra.kResidue
 #print axioms Astra.fundamentalLemma
+#print axioms Astra.fundamentalLemmaExp
 

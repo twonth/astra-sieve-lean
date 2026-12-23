@@ -1,12 +1,12 @@
 # The Astra sieve in Lean
 
-A formalization of the four theorems and two corollaries in Paul Pollack's *A model proof of Brun's upper bound on the count of twin primes*. The development uses Lean and Mathlib 4.36.0.
+A formalization of the four theorems, two corollaries and the improvement in footnote 3 in Paul Pollack's *A model proof of Brun's upper bound on the count of twin primes*. The development uses Lean and Mathlib 4.36.0.
 
 [Read the paper (PDF)](paper/astra-sieve.pdf) · [LaTeX source](paper/astra-sieve.tex) · [Theorem statements](Challenge.lean) · [Verification](VERIFICATION.md)
 
 ## Reading the project
 
-[Challenge.lean](Challenge.lean) contains the six original statements. Its only import is [Astra/Definitions.lean](Astra/Definitions.lean). [Solution.lean](Solution.lean) imports the proofs with the same names. Neither the solution nor its dependencies import Challenge.
+[Challenge.lean](Challenge.lean) contains the six numbered statements and footnote 3. Its only import is [Astra/Definitions.lean](Astra/Definitions.lean). [Solution.lean](Solution.lean) imports the proofs with the same names. Neither the solution nor its dependencies import Challenge.
 
 | Result | Declaration | Proof |
 | --- | --- | --- |
@@ -16,8 +16,9 @@ A formalization of the four theorems and two corollaries in Paul Pollack's *A mo
 | Corollary 4 | `Astra.almostPrimeTwins` | [Applications](Astra/Applications.lean) and [Seven](Astra/Seven.lean) |
 | Theorem 5 | `Astra.kResidue` | [Product](Astra/Product.lean), [Uniform](Astra/Uniform.lean) and [Applications](Astra/Applications.lean) |
 | Corollary 6 | `Astra.fundamentalLemma` | [FundBounds](Astra/FundBounds.lean) |
+| Footnote 3 | `Astra.fundamentalLemmaExp` | [Footnote](Astra/Footnote.lean) |
 
-The Lean proof of Corollary 6 gives the relative error $O_k(u^{-4k})$ stated in the corollary. The stronger bound $O_k(e^{-u/3}u^{-4k})$ in footnote 3 and the optimization of $\epsilon$ in the remark after Theorem 5 are outside the six formalized results.
+Corollary 6 gives a relative error of $O_k(u^{-4k})$. Footnote 3 improves this to $O_k(e^{-u/3}u^{-4k})$ for the same range $2 \le z \le x$. The optimization of $\epsilon$ in the remark after Theorem 5 remains outside the formalization.
 
 ### Conventions
 
@@ -31,6 +32,7 @@ The primes through a real cutoff `z ≥ 2` form the first `j = π(z)` primes. Ta
 4. The sharper proof uses the exact twin-prime product and Euler–Mascheroni constant. The strict limiting inequality permits a fixed margin, implemented using 1/7.89 in the auxiliary ratio check. The theorem retains 7.9. Corollary 4 uses z = (x+2)^(1/8), with `seven_of_rough` applied to each member.
 5. The general correction factor differs from one by Oₖ(p⁻²), implemented in `quad_error` and `factor_sum`. `Vk_limit` obtains cₖ from the product and Mertens' theorem. `bernoulli_ratio` uses exponent k/2. `main_k` uses 3.95kcₖ, and `kResidue_explicit` gives ε = 1/(4k) for k ≥ 2. The case k = 1 uses the two-residue estimate.
 6. For x > H² the proof uses log(x/H) ≥ (log x)/2. In the bounded range it uses the interval count and a uniform lower bound for nonzero W. For k = 1 the estimate for k = 2 implies the claim because u ≥ 1.
+7. Footnote 3 fixes $z$ throughout the induction. Periodicity handles primes through $k$, using $x e^{-u/3} \ge \sqrt{x}$. For a new prime $p>k$, `short_bound` applies Corollary 6 at $p$ when $u \le 8k$. For $u>8k$, `ratio` bounds the cost of rescaling by $2e^{1/3}\le 3$, and `step` applies the same affine pullback and error growth as Theorem 2. The product limit supplies upper and lower bounds for $V_j(\log p_j)^k$.
 
 ## Checking
 
@@ -42,9 +44,9 @@ lake build
 lake env lean Audit.lean
 ```
 
-[Audit.lean](Audit.lean) checks each proof against the corresponding statement and prints its axioms. The six intentional `sorry` placeholders live only in Challenge. The audit does not import that file.
+[Audit.lean](Audit.lean) checks each proof against the corresponding statement and prints its axioms. The seven intentional `sorry` placeholders live only in Challenge. The audit does not import that file.
 
-[config.json](config.json) lists every target for [Comparator](https://github.com/leanprover/comparator) and permits only `propext`, `Classical.choice` and `Quot.sound`. Lean 4.36 includes Comparator. For a sandboxed source check on Linux, use `lake comparator --config config.json` with bubblewrap available. Lake Comparator accepted all six names in export mode. See the [verification report](VERIFICATION.md) for the procedure and its scope.
+[config.json](config.json) lists every target for [Comparator](https://github.com/leanprover/comparator) and permits only `propext`, `Classical.choice` and `Quot.sound`. Lean 4.36 includes Comparator. For a sandboxed source check on Linux, use `lake comparator --config config.json` with bubblewrap available. Lake Comparator accepted all seven names in export mode. See the [verification report](VERIFICATION.md) for the procedure and its scope.
 
 ## Dependencies and attribution
 

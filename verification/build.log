@@ -1,23 +1,19 @@
-⚠ [4592/4614] Replayed Challenge
+⚠ [7722/7732] Built Challenge (9.4s)
 warning: Challenge.lean:7:8: declaration uses `sorry`
 warning: Challenge.lean:12:8: declaration uses `sorry`
 warning: Challenge.lean:16:8: declaration uses `sorry`
 warning: Challenge.lean:21:8: declaration uses `sorry`
 warning: Challenge.lean:26:8: declaration uses `sorry`
 warning: Challenge.lean:34:8: declaration uses `sorry`
-✔ [7711/7730] Built Astra.Sieve (81s)
-✔ [7713/7730] Built Astra.Analytic (54s)
-✔ [7715/7730] Built Astra.Product (26s)
-✔ [7717/7730] Built Astra.Uniform (26s)
-✔ [7719/7730] Built Astra.Applications (25s)
-✔ [7721/7730] Built Astra.FundBounds (25s)
-✔ [7723/7730] Built Astra.Seven (28s)
-✔ [7725/7730] Built Solution (22s)
-ℹ [7728/7730] Built Audit (23s)
-info: Audit.lean:42:0: 'Astra.brun' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Audit.lean:43:0: 'Astra.twoResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Audit.lean:44:0: 'Astra.sharper' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Audit.lean:45:0: 'Astra.almostPrimeTwins' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Audit.lean:46:0: 'Astra.kResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Audit.lean:47:0: 'Astra.fundamentalLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (7730 jobs).
+warning: Challenge.lean:41:8: declaration uses `sorry`
+✔ [7725/7732] Built Astra.Footnote (13s)
+✔ [7727/7732] Built Solution (11s)
+ℹ [7730/7732] Built Audit (11s)
+info: Audit.lean:50:0: 'Astra.brun' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:51:0: 'Astra.twoResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:52:0: 'Astra.sharper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:53:0: 'Astra.almostPrimeTwins' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:54:0: 'Astra.kResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:55:0: 'Astra.fundamentalLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:56:0: 'Astra.fundamentalLemmaExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7732 jobs).

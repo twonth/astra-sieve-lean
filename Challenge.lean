@@ -37,4 +37,11 @@ theorem fundamentalLemma (k : ℕ) (hk : 0 < k) :
         |S a x z l R - x * W z R| ≤
           x * W z R * (C / (log x / log z)^(4*k)) := by sorry
 
+/-- Footnote 3. Exponential improvement of Corollary 6. -/
+theorem fundamentalLemmaExp (k : ℕ) (hk : 0 < k) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (a x z : ℝ) (l : Bool) (R : Classes),
+      2 ≤ z → z ≤ x → Admissible k z R →
+        let u := log x / log z
+        |S a x z l R - x * W z R| ≤ x * W z R * (C * exp (-u / 3) / u^(4*k)) := by sorry
+
 end Astra
