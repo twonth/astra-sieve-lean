@@ -17,6 +17,8 @@ A formalization of the four theorems and two corollaries in Paul Pollack's *A mo
 | Theorem 5 | `Astra.kResidue` | [Product](Astra/Product.lean), [Uniform](Astra/Uniform.lean) and [Applications](Astra/Applications.lean) |
 | Corollary 6 | `Astra.fundamentalLemma` | [FundBounds](Astra/FundBounds.lean) |
 
+The Lean proof of Corollary 6 gives the relative error $O_k(u^{-4k})$ stated in the corollary. The stronger bound $O_k(e^{-u/3}u^{-4k})$ in footnote 3 and the optimization of $\epsilon$ in the remark after Theorem 5 are outside the six formalized results.
+
 ### Conventions
 
 The primes through a real cutoff `z ≥ 2` form the first `j = π(z)` primes. Taking `z = pⱼ` recovers each index in the paper. Cutoff induction uses natural numbers, with unchanged quantities at composite steps. Forbidden classes use their representatives from 0 to p−1. The Boolean `l` selects (a,a+x] when true and [a,a+x) otherwise. The pair count bounds the positive starting integer, so the second member can exceed x. The list of prime factors includes multiplicity.
