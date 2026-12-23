@@ -45,6 +45,27 @@ example (k : ℕ) (hk : 0 < k) :
         |S a x z l R - x * W z R| ≤ x * W z R * (C * exp (-u / 3) / u^(4*k)) :=
   Astra.fundamentalLemmaExp k hk
 
+open Filter Topology
+
+/- The remark after Theorem 5. The optimal parameter and the limiting cutoff. -/
+example :
+    ∃ ξ : ℝ, 1 < ξ ∧ ξ * log ξ = ξ + 1 ∧
+      (∀ y : ℝ, 1 < y → y * log y = y + 1 → y = ξ) ∧
+      log ξ / (ξ+1) = 1/ξ ∧
+      (∀ r : ℝ, 2 < r → r ≠ ξ+1 → log (r-1) / r < 1/ξ) ∧
+      Tendsto (fun k : ℕ => (1 - exp (-1/(ξ*k))) / (1/(ξ*k))) atTop (𝓝 1) := Astra.optimalParameter
+
+/- The remark after Theorem 5. The optimized sieve. -/
+example (k : ℕ) (hk : 0 < k) (ξ ε : ℝ)
+    (hξ : 1 < ξ) (he : ξ * log ξ = ξ + 1)
+    (hε : 0 < ε) (hbound : ε < 1 - exp (-1/(ξ*k))) :
+    ∃ X A D : ℝ, 0 < X ∧ 0 < A ∧ 0 < D ∧
+      ∀ (a x : ℝ) (l : Bool) (R : Classes), X < x →
+        let z := x ^ ε
+        Admissible k z R →
+          A * x * W z R ≤ S a x z l R ∧ S a x z l R ≤ D * x * W z R :=
+  Astra.kResidueOptimized k hk ξ ε hξ he hε hbound
+
 end Astra
 
 #print axioms Astra.brun
@@ -54,4 +75,6 @@ end Astra
 #print axioms Astra.kResidue
 #print axioms Astra.fundamentalLemma
 #print axioms Astra.fundamentalLemmaExp
+#print axioms Astra.optimalParameter
+#print axioms Astra.kResidueOptimized
 

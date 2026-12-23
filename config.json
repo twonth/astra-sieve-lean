@@ -8,7 +8,9 @@
     "Astra.almostPrimeTwins",
     "Astra.kResidue",
     "Astra.fundamentalLemma",
-    "Astra.fundamentalLemmaExp"
+    "Astra.fundamentalLemmaExp",
+    "Astra.optimalParameter",
+    "Astra.kResidueOptimized"
   ],
   "permitted_axioms": [
     "propext",

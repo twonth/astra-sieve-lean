@@ -1,10 +1,10 @@
 # Verification
 
-The seven declarations in [config.json](config.json) were checked together with Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9. The project pins Mathlib at fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+The nine declarations in [config.json](config.json) were checked together with Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9. The project pins Mathlib at fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
 
 ## Source and statement checks
 
-The Windows build used `lake build` on the project root. [Audit.lean](Audit.lean) restates each challenge as an example and supplies the corresponding proof term. The [build log](verification/build.log) includes all seven axiom reports. Only the seven placeholders in Challenge.lean use sorry. The proof modules contain none.
+The Windows build used `lake build` on the project root. [Audit.lean](Audit.lean) restates each challenge as an example and supplies the corresponding proof term. The [build log](verification/build.log) includes all nine axiom reports. Only the nine placeholders in Challenge.lean use sorry. The proof modules contain none.
 
 ## Comparator replay
 
