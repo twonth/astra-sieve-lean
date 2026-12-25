@@ -73,7 +73,7 @@ Let $2=p_1 < p_2 < \dots$ be the sequence of primes. Let $I$ be a half-open inte
 \]
 The naive probability argument suggests that $S_j\approx xW_j$.
 We show that this approximation holds with a relative error at most
-$(b/V_j)^4$ (whenever $W_j>0$).
+$(b/V_j)^4$ (whenever $W_j>0$). Since \(V_j\) decreases with \(j\), we allow ourselves a larger and larger relative error as the sieving proceeds.
 
 \begin{theorem}\label{thm:sieve}
 For every positive integer $j$, every choice of $I$, and every selection of residue classes,
@@ -94,16 +94,16 @@ Suppose $j=1$. Then $\nu_1 = 0$ or $1$, and $S_1$ counts either all the integers
 \]
 This gives \eqref{basic} when $j=1$.
 
-We proceed by induction on $j$. Suppose \eqref{basic} holds for $j$, for every $x>1$, every interval $I$ of length $x$ as above, and every choice of classes. Put \(p\coloneqq p_{j+1}\) and \(\nu\coloneqq\nu_{j+1}\). The error allowed in \eqref{basic} increases as we pass from step \(j\) to step \(j+1\); in fact, we always have
+We proceed by induction on $j$. Suppose \eqref{basic} holds for $j$, for every $x>1$, every interval $I$ of length $x$ as above, and every choice of classes. Put \(p\coloneqq p_{j+1}\) and \(\nu\coloneqq\nu_{j+1}\). We have seen that the relative error allowed in \eqref{basic} increases with \(j\). So does \(E_j(x)\), our bound on the absolute error. In fact, we always have 
 \begin{equation}\label{growth}
  \frac{E_{j+1}(x)}{E_j(x)}=\frac{1-\nu/p}{(1-2/p)^4}
  \ge\left(1-\frac2p\right)^{-3} > \left(1+\frac{2}{p}\right)^3>1+\frac6p,
 \end{equation}
 which we will need momentarily.
 
-As $j$ increases, $V_j$ decreases. We take two cases, according to whether or not \(V_j\) has fallen below \(b\).
+We take two cases, according to whether or not \(V_j\) has fallen below \(b\).
 
-\subsection*{Case 1.\ \texorpdfstring{\boldmath$V_j\ge b$}{V at least b}}
+\subsection*{Case 1.\ \texorpdfstring{\boldmath$V_j\ge b$}{V at least b}} We first show that \(p\le x^{1/8}\).
 Every positive integer $n<p$ factors over $p_1,\dots,p_j$. So expanding the Euler product
 and using $1-2/q\le(1-1/q)^2$, we find that
 \begin{equation}\label{euler}
@@ -111,7 +111,6 @@ and using $1-2/q\le(1-1/q)^2$, we find that
  \le 2\prod_{i=2}^j\left(1-\frac1{p_i}\right)^{-1}
  \le\frac2{\sqrt{V_j}}\le\frac2{\sqrt b}=\frac{\log x}8.
 \end{equation}
-Hence, $p\le x^{1/8}$ (and in particular, $p < x$).
 
 How many of the $S_j$ survivors lie in a given residue class $a\bmod p$?
 Write $n=a+pt$. The condition $n\in I$ restricts $t$ to a
@@ -229,7 +228,7 @@ seven prime factors, counted with multiplicity.
 \begin{proof} We proceed as before, this time taking $z\coloneqq (x+2)^{1/8}$ and applying Theorem~\ref{thm:stronger} in place of Theorem~\ref{thm:sieve}. With $b$ as in \eqref{sharper}, $b/V_j\to(7.9/8)^2<1$.
 Hence, \eqref{lower} holds with $r=8$.\end{proof}
 
-Corollary~\ref{seven} is due to Rademacher~\cite{rademacher}. It leaves considerable room for improvement. In 1973, Chen~\cite[p.~158, Theorem~II]{chen} showed that there are infinitely many $p$ for which $p+2$ is prime or a product of two primes. But our interest here is in the simplicity of the method.
+Corollary~\ref{seven} is due to Rademacher~\cite[pp.~23--24, formula~(29)]{rademacher}. It leaves considerable room for improvement. In 1973, Chen~\cite[p.~158, Theorem~II]{chen} showed that there are infinitely many $p$ for which $p+2$ is prime or a product of two primes. But our interest here is in the simplicity of the method.
 
 \section{A \texorpdfstring{$k$}{k}-residue sieve}
 We now come to what Erd\H{o}s~\cite[p.~234]{erdos} called ``the essential result proved by Viggo Brun.''
@@ -326,7 +325,7 @@ As before, we can dispose of any finite number of initial cases for $j$ by choos
  \qquad\text{i.e.,}\qquad
  a>\frac{1}{1-(r-1)^{-1/(rk)}}.
 \]
-We may then take any $\epsilon<1/a$ in Theorem~\ref{thm:kresidue}.
+We may then take any $0<\epsilon<1/a$ in Theorem~\ref{thm:kresidue}.
 
 How small can we make $a$? Keeping $k$ fixed, we wish to choose $r>2$
 in order to minimize
@@ -390,7 +389,7 @@ since $x/p\ge z$, \eqref{growth2} still holds, and
 $pE_j^*(x/p)/E_j^*(x)\le \mathrm{e}^{1/3}(1-1/(8k))^{-4k}
 \le 2\mathrm{e}^{1/3}<3$.}
 
-It is customary, following Barban~\cite{barban1961}, to call a sieve result that provides asymptotics when \(z=x^{o(1)}\) a \textsf{fundamental lemma}.
+It is customary, following Barban~\cite[p.~5]{barban1961}, to call a sieve result that provides asymptotics when \(z=x^{o(1)}\) a \textsf{fundamental lemma}.
 
 \section{``By Brun's sieve''}\label{applications}
 Erd\H{o}s~\cite[p.~234]{erdos} called Brun's method
@@ -503,7 +502,6 @@ The reader has been spared the trip to page~21.
 This article was produced in collaboration with ChatGPT Astra 6.3. It is part of the author's ongoing project to enlist LLMs in the search for simpler proofs of ``canonical'' theorems in number theory. The author's contribution to the present paper is purely expository, and he takes no credit for any of the new mathematics.
 
 A Lean formalization of the proofs of all four theorems and both corollaries in this paper was produced by OpenAI Codex and is available at \url{https://github.com/twonth/astra-sieve-lean}. 
-% It uses the formalization of Mertens' theorem from the \href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd}{\texttt{PrimeNumberTheoremAnd}} project. 
 The formalized results use only Lean's standard axioms of propositional extensionality (\texttt{propext}), classical choice (\texttt{Classical.choice}), and quotient soundness (\texttt{Quot.sound}).
 
 
@@ -624,7 +622,7 @@ InScight (IISER Kolkata), no.~7 (February 2026), 60--71.
 Mathematika \textbf{20} (1973), 119--134.
 
 \bibitem{montgomery-vaughan}
-\bysame, \href{https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/07.0_pp_76_107_Principles_and_first_examples_of_sieve_methods.pdf\#page=16}{\emph{Multiplicative Number Theory I. Classical Theory}},
+\bysame, \href{https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/07.0_pp_76_107_Principles_and_first_examples_of_sieve_methods.pdf\#page=18}{\emph{Multiplicative Number Theory I. Classical Theory}},
 Cambridge Stud. Adv. Math., vol.~97, Cambridge Univ. Press, Cambridge, 2007.
 
 \bibitem{pollack}
